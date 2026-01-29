@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Navbar (No JS)</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background-color: hsl(262, 95%, 98%);
+      color: black;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      color: hsl(262, 83%, 58%);
+      transition: 0.3s;
+    }
+
+    .logo:hover {
+      transform: scale(1.1);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-link {
+      color: black;
+      text-decoration: none;
+      opacity: 0.8;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+      color: hsl(262, 83%, 58%);
+    }
+
+    /* hidden checkbox */
+    #menu-toggle {
+      display: none;
+    }
+
+    /* hamburger icon */
+    .menu-icon {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @media (max-width: 768px) {
+      .menu-icon {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 65px;
+        right: 0;
+        background: hsl(262, 95%, 98%);
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        gap: 1.5rem;
+        padding: 1.5rem 0;
+        display: none;
+        border-top: 1px solid #ccc;
+      }
+
+      #menu-toggle:checked + .menu-icon::before {
+        content: "✖";
+      }
+
+      #menu-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+
+      .menu-icon::before {
+        content: "☰";
+      }
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      padding-top: 80px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Anush Dhital</div>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon"></label>
+
+    <div class="nav-links">
+      <a href="#Home" class="nav-link">Home</a>
+      <a href="#About" class="nav-link">About</a>
+      <a href="#Skills" class="nav-link">Skills</a>
+      <a href="#Projects" class="nav-link">Projects</a>
+      <a href="#Contact" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <section id="Home" style="height:100vh; background:#f5f5f5;">Home Section</section>
+  <section id="About" style="height:100vh; background:#ddd;">About Section</section>
+  <section id="Skills" style="height:100vh; background:#ccc;">Skills Section</section>
+  <section id="Projects" style="height:100vh; background:#bbb;">Projects Section</section>
+  <section id="Contact" style="height:100vh; background:#aaa;">Contact Section</section>
+
+</body>
+</html>
