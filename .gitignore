@@ -1,0 +1,9 @@
+# Windows system files
+Thumbs.db
+.DS_Store
+
+# Temporary images
+*.heic
+
+# IDE files
+.vscode/
